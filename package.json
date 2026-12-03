@@ -1,0 +1,11 @@
+{
+  "name": "onmusic",
+  "version": "2.0.0",
+  "description": "OnMusic — Streaming & catálogo musical híbrido com Deezer API e Audius API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": ["music", "streaming", "deezer", "audius", "bootstrap"],
+  "license": "MIT"
+}

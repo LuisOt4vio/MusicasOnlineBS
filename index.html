@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OnMusic | Streaming Híbrido (Deezer + Audius)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" type="text/css" href="assets/css/vendor/bootstrap.min.css">
+  <link rel="stylesheet" type="text/css" href="assets/css/global.css">
+  <link rel="stylesheet" type="text/css" href="assets/css/home.css">
+  <link rel="shortcut icon" href="assets/img/brand/logo.webp">
+</head>
+<body data-base-path="" data-page-genre="all">
+  <header>
+    <nav class="navbar navbar-expand-lg fixed-top om-navbar">
+      <div class="container">
+        <a class="om-brand" href="index.html">
+          <img src="assets/img/brand/logo.webp" alt="Logo OnMusic">
+          <div class="om-brand-text"><span>On</span><strong>Music</strong></div>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#omNav" aria-controls="omNav" aria-expanded="false" aria-label="Abrir menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="omNav">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+            <li class="nav-item"><a href="index.html" class="nav-link active">Home</a></li>
+            <li class="nav-item"><a href="#catalogo" class="nav-link">Catálogo</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Gêneros</a>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" href="pages/genres/funk.html">Funk</a></li>
+                <li><a class="dropdown-item" href="pages/genres/pagode.html">Pagode</a></li>
+                <li><a class="dropdown-item" href="pages/genres/pop.html">Pop</a></li>
+                <li><a class="dropdown-item" href="pages/genres/rap.html">Rap</a></li>
+                <li><a class="dropdown-item" href="pages/genres/rock.html">Rock</a></li>
+                <li><a class="dropdown-item" href="pages/genres/sertanejo.html">Sertanejo</a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a href="#artistas" class="nav-link">Artistas</a></li>
+            <li class="nav-item"><a href="#albuns" class="nav-link">Álbuns</a></li>
+            <li class="nav-item"><a href="#playlists" class="nav-link">Playlists</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="om-hero">
+      <div class="om-hero-glow om-hero-glow-1" aria-hidden="true"></div>
+      <div class="om-hero-glow om-hero-glow-2" aria-hidden="true"></div>
+      <div class="om-hero-overlay"></div>
+      <div class="container om-hero-content">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-6">
+            <span class="om-hero-badge">Deezer API + Audius Streaming • Ao Vivo</span>
+            <h1 class="om-hero-title">Milhões de músicas <span>via API real</span>, liso a 60 FPS.</h1>
+            <p class="om-hero-desc">
+              Pesquise qualquer artista ou faixa no catálogo global da Deezer, explore discografias e álbuns ou alterne para faixas completas em 320kbps pelo Audius.
+            </p>
+            <div class="om-hero-actions">
+              <button type="button" id="hero-play-mix" class="btn btn-warning btn-lg fw-bold px-4 rounded-pill">
+                Tocar Top Charts
+              </button>
+              <a href="#catalogo" class="btn btn-outline-light btn-lg fw-semibold px-4 rounded-pill">
+                Buscar Músicas
+              </a>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="om-carousel-card">
+              <div id="ads" class="carousel slide" data-bs-ride="carousel">
+                <div id="hero-carousel-inner" class="carousel-inner">
+                  <div class="carousel-item active">
+                    <div class="om-skeleton-card" style="height: 340px;"></div>
+                  </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#ads" data-bs-slide="prev">
+                  <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                  <span class="visually-hidden">Anterior</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#ads" data-bs-slide="next">
+                  <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                  <span class="visually-hidden">Próximo</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalogo" class="container py-5">
+      <div class="om-section-header">
+        <div>
+          <h2 class="om-section-title">Catálogo <span>Ao Vivo</span></h2>
+          <p class="om-section-sub">Alterne entre o catálogo global mainstream (Deezer) e streaming completo (Audius).</p>
+        </div>
+        <div class="d-flex flex-wrap align-items-center gap-3">
+          <div class="om-source-tabs" role="tablist" aria-label="Fonte de músicas">
+            <button type="button" class="om-source-tab is-active" data-source-mode="deezer">Deezer Global</button>
+            <button type="button" class="om-source-tab" data-source-mode="audius">Faixas Completas (Audius)</button>
+          </div>
+          <span id="results-count" class="text-warning fw-semibold small"></span>
+        </div>
+      </div>
+
+      <div class="om-filter-toolbar">
+        <div class="row g-3 align-items-center">
+          <div class="col-md-6">
+            <div class="om-search-box">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input id="search-input" type="search" class="form-control om-input" placeholder="Buscar qualquer música ou artista na API (ex: Linkin Park, Alok, Matuê)...">
+            </div>
+          </div>
+          <div class="col-sm-6 col-md-3">
+            <select id="artist-filter" class="form-select om-input" aria-label="Filtrar por artista"></select>
+          </div>
+          <div class="col-sm-6 col-md-3">
+            <select id="sort-select" class="form-select om-input" aria-label="Ordenar músicas">
+              <option value="popular">Ordenar: Popularidade</option>
+              <option value="az">Ordenar: Título (A–Z)</option>
+              <option value="duration">Ordenar: Duração</option>
+            </select>
+          </div>
+        </div>
+        <div id="genre-pills" class="om-pills-wrap"></div>
+      </div>
+
+      <div id="catalog-grid" class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 row-cols-xl-4 g-4"></div>
+    </section>
+
+    <section id="artistas" class="container py-4">
+      <div class="om-section-header">
+        <div>
+          <h2 class="om-section-title">Artistas <span>em Alta</span></h2>
+          <p class="om-section-sub">Clique em um artista para abrir seu perfil, top músicas e álbuns reais da API.</p>
+        </div>
+      </div>
+      <div id="artists-grid" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-3"></div>
+    </section>
+
+    <section id="albuns" class="container py-4">
+      <div class="om-section-header">
+        <div>
+          <h2 class="om-section-title">Álbuns <span>Populares</span></h2>
+          <p class="om-section-sub">Clique em um álbum para visualizar e tocar a tracklist completa.</p>
+        </div>
+      </div>
+      <div id="albums-grid" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-3"></div>
+    </section>
+
+    <section id="playlists" class="container py-4">
+      <div class="om-section-header">
+        <div>
+          <h2 class="om-section-title">Suas <span>Playlists</span></h2>
+          <p class="om-section-sub">Crie playlists personalizadas e salve faixas da Deezer ou Audius no seu navegador.</p>
+        </div>
+        <div class="input-group" style="max-width: 300px;">
+          <input id="om-new-playlist-home-input" type="text" class="form-control om-input" placeholder="Nome da playlist...">
+          <button id="om-new-playlist-home-btn" type="button" class="btn btn-warning fw-bold">Criar</button>
+        </div>
+      </div>
+      <div id="playlists-grid" class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3"></div>
+    </section>
+  </main>
+
+  <footer class="om-footer text-center">
+    <div class="container">
+      <nav class="om-social-links" aria-label="Redes Sociais">
+        <a href="#"><img src="assets/img/social/facebook.png" alt="Facebook"></a>
+        <a href="#"><img src="assets/img/social/twitter.png" alt="Twitter"></a>
+        <a href="#"><img src="assets/img/social/instagram.png" alt="Instagram"></a>
+      </nav>
+      <p class="mb-0 small">&copy; 2026 OnMusic — Powered by Deezer API &amp; Audius API.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/player.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

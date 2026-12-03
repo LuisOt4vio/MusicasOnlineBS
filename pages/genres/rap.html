@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OnMusic | Rap</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" type="text/css" href="../../assets/css/vendor/bootstrap.min.css">
+  <link rel="stylesheet" type="text/css" href="../../assets/css/global.css">
+  <link rel="stylesheet" type="text/css" href="../../assets/css/genre.css">
+  <link rel="shortcut icon" href="../../assets/img/brand/logo.webp">
+</head>
+<body data-base-path="../../" data-page-genre="rap">
+  <header>
+    <nav class="navbar navbar-expand-lg fixed-top om-navbar">
+      <div class="container">
+        <a class="om-brand" href="../../index.html">
+          <img src="../../assets/img/brand/logo.webp" alt="Logo OnMusic">
+          <div class="om-brand-text"><span>On</span><strong>Music</strong></div>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#omNav" aria-controls="omNav" aria-expanded="false" aria-label="Abrir menu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="omNav">
+          <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+            <li class="nav-item"><a href="../../index.html" class="nav-link">Home</a></li>
+            <li class="nav-item"><a href="../../index.html#catalogo" class="nav-link">Catálogo</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle active" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Gêneros</a>
+              <ul class="dropdown-menu dropdown-menu-end">
+                <li><a class="dropdown-item" href="funk.html">Funk</a></li>
+                <li><a class="dropdown-item" href="pagode.html">Pagode</a></li>
+                <li><a class="dropdown-item" href="pop.html">Pop</a></li>
+                <li><a class="dropdown-item active" href="rap.html">Rap</a></li>
+                <li><a class="dropdown-item" href="rock.html">Rock</a></li>
+                <li><a class="dropdown-item" href="sertanejo.html">Sertanejo</a></li>
+              </ul>
+            </li>
+            <li class="nav-item"><a href="../../index.html#artistas" class="nav-link">Artistas</a></li>
+            <li class="nav-item"><a href="../../index.html#albuns" class="nav-link">Álbuns</a></li>
+            <li class="nav-item"><a href="../../index.html#playlists" class="nav-link">Playlists</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="om-genre-hero">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <span class="om-genre-kicker">Gênero Musical</span>
+          <h1>O Que é o <span class="text-warning">Rap</span>?</h1>
+          <p>O rap ("rhythm and poetry") surgiu em Nova York na década de 1970, unindo versos rítmicos, rimas elaboradas e batidas marcantes para retratar vivências urbanas e questões sociais.</p>
+          <p class="mb-0">Parte fundamental da cultura hip-hop, expandiu-se globalmente dando origem a inúmeros subgêneros e clássicos atemporais.</p>
+        </div>
+        <div class="col-lg-5">
+          <img src="../../assets/img/genres/rap.png" alt="Imagem sobre Rap" class="om-genre-banner-img">
+        </div>
+      </div>
+    </section>
+
+    <section class="pb-4">
+      <div class="om-section-header">
+        <div>
+          <h2 class="om-section-title">Faixas de <span>Rap</span> via API</h2>
+          <p class="om-section-sub">Clique em qualquer faixa para ouvir ou salve em suas playlists.</p>
+        </div>
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <input id="search-input" type="search" class="form-control form-control-sm om-input" style="width: 240px;" placeholder="Buscar em Rap...">
+          <span id="results-count" class="text-warning fw-semibold small"></span>
+        </div>
+      </div>
+      <div id="catalog-grid" class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4"></div>
+    </section>
+  </main>
+
+  <footer class="om-footer text-center">
+    <div class="container">
+      <nav class="om-social-links" aria-label="Redes Sociais">
+        <a href="#"><img src="../../assets/img/social/facebook.png" alt="Facebook"></a>
+        <a href="#"><img src="../../assets/img/social/twitter.png" alt="Twitter"></a>
+        <a href="#"><img src="../../assets/img/social/instagram.png" alt="Instagram"></a>
+      </nav>
+      <p class="mb-0 small">&copy; 2026 OnMusic — BCC | Projeto Front-End Modernizado.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../../assets/js/api.js"></script>
+  <script src="../../assets/js/player.js"></script>
+  <script src="../../assets/js/app.js"></script>
+</body>
+</html>
